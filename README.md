@@ -3014,7 +3014,7 @@ git push
 
 ## Сравнение списков доменов с upstream
 
-Проект основан на [itdoginfo/allow-domains](https://github.com/itdoginfo/allow-domains). Последняя проверка — коммит `eb64def` (2026-11-02): новых доменов нет (в апстриме только обновление подсетей и списков Ukraine). Чтобы посмотреть, какие домены добавили в апстрим с тех пор:
+Проект основан на [itdoginfo/allow-domains](https://github.com/itdoginfo/allow-domains). Последняя проверка — коммит `f1f371b` (2026-11-30): с прошлой проверки в апстриме только обновление подсетей; перенесены пропущенные ранее `consultant.ru` и `magnit.ru` (russia-outside). Чтобы посмотреть, какие домены добавили в апстрим с тех пор:
 
 ```bash
 # Подключить апстрим как второй источник (один раз):
@@ -3022,10 +3022,10 @@ git remote add upstream https://github.com/itdoginfo/allow-domains.git
 
 # Проверка:
 git fetch upstream
-git diff eb64def..upstream/main -- 'Categories/*.lst' 'Services/*.lst'
+git diff f1f371b..upstream/main -- 'Categories/*.lst' 'Services/*.lst' 'Russia/*-raw.lst'
 ```
 
-Нужные домены из вывода переносятся вручную в `domains.csv`. После переноса обновить хеш `eb64def` на актуальный (`git rev-parse --short upstream/main`), чтобы следующее сравнение начиналось с новой точки.
+Нужные домены из вывода переносятся вручную в `domains.csv`. После переноса обновить хеш `f1f371b` на актуальный (`git rev-parse --short upstream/main`), чтобы следующее сравнение начиналось с новой точки.
 
 ## Sing-box / Hiddify
 
