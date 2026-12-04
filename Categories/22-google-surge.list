@@ -1,0 +1,6 @@
+DOMAIN-SUFFIX,accounts.google.com
+DOMAIN-SUFFIX,myaccount.google.com
+DOMAIN-SUFFIX,oauth2.googleapis.com
+DOMAIN-SUFFIX,openidconnect.googleapis.com
+DOMAIN-SUFFIX,securetoken.googleapis.com
+DOMAIN-SUFFIX,www.googleapis.com

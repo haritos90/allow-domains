@@ -42,6 +42,7 @@ CATEGORIES = [
     ("blocked",         "Categories/19-blocked"),
     ("russia-outside",  "Russia/russia-outside"),
     ("hosters-ip-blocked", "Categories/21-hosters-ip-blocked"),
+    ("google",          "Categories/22-google"),
 ]
 CATEGORY_PATH = {slug: path for slug, path in CATEGORIES}
 

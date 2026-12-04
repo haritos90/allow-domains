@@ -78,6 +78,7 @@ This software is not intended to be used for bypassing access restrictions or vi
 | 19  | Blocked            | Всё остальное — домены, не вошедшие в другие категории                                | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/19-blocked.lst)                                                                                                                                                                                                              | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/19-blocked-surge.list)                                                                                                                                                                                                                            | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/19-blocked.srs)                                                                                                                                                                                                              | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/19-blocked.json)                                                                                                                                                                                                                |
 | 20  | Zscaler            | Zscaler Client Connector (ZIA/ZPA) — узлы и брокеры, только по IP                     | [ipv4](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/20-zscaler.lst) · [ipv6](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/20-zscaler.lst)                                                                                                          | [ipv4](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/20-zscaler-surge.list) · [ipv6](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/20-zscaler-surge.list)                                                                                                                 | [ipv4](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/20-zscaler.srs) · [ipv6](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/20-zscaler.srs)                                                                                                          | [ipv4](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/20-zscaler.json) · [ipv6](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/20-zscaler.json)                                                                                                           |
 | 21  | Hosters-IP-Blocked | Сайты, блокирующие IP хостингов и дата-центров — нужен чистый резидентный не-РФ адрес | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/21-hosters-ip-blocked.lst)                                                                                                                                                                                                   | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/21-hosters-ip-blocked-surge.list)                                                                                                                                                                                                                 | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/21-hosters-ip-blocked.srs)                                                                                                                                                                                                   | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/21-hosters-ip-blocked.json)                                                                                                                                                                                                     |
+| 22  | Google             | Аккаунт Google и общие сервисы Google: вход и токены (нужны YouTube, Google AI, Play, Meet) | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google-surge.list) | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.srs) | [domains](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.json) |
 
 ## Сводные списки
 
@@ -319,6 +320,16 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-22-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -547,6 +558,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>01 youtube + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-01-22-youtube-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/01-youtube/minus-01-22-youtube-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 01 youtube | [01-youtube.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/01-youtube.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -761,6 +783,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>02 discord + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-02-22-discord-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/02-discord/minus-02-22-discord-google.lst) | [minus-02-discord-v4.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-02-discord-v4.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 02 discord | [02-discord.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/02-discord.lst) | [02-discord.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/02-discord.lst) | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -964,6 +997,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>03 meta + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-03-22-meta-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/03-meta/minus-03-22-meta-google.lst) | [minus-03-meta-v4.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-03-meta-v4.lst) | [minus-03-meta-v6.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-03-meta-v6.lst) |
+| 03 meta | [03-meta.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/03-meta.lst) | [03-meta.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/03-meta.lst) | [03-meta.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/03-meta.lst) |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -1156,6 +1200,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>04 telegram + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-04-22-telegram-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/04-telegram/minus-04-22-telegram-google.lst) | [minus-04-telegram-v4.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-04-telegram-v4.lst) | [minus-04-telegram-v6.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-04-telegram-v6.lst) |
+| 04 telegram | [04-telegram.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/04-telegram.lst) | [04-telegram.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/04-telegram.lst) | [04-telegram.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/04-telegram.lst) |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -1337,6 +1392,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>05 twitter + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-05-22-twitter-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/05-twitter/minus-05-22-twitter-google.lst) | [minus-05-twitter-v4.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-05-twitter-v4.lst) | [minus-05-twitter-v6.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-05-twitter-v6.lst) |
+| 05 twitter | [05-twitter.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/05-twitter.lst) | [05-twitter.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/05-twitter.lst) | [05-twitter.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/05-twitter.lst) |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -1507,6 +1573,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>06 google-ai + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-06-22-google-ai-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/06-google-ai/minus-06-22-google-ai-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 06 google-ai | [06-google-ai.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/06-google-ai.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -1666,6 +1743,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>07 google-play + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-07-22-google-play-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/07-google-play/minus-07-22-google-play-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 07 google-play | [07-google-play.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/07-google-play.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -1814,6 +1902,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>08 google-meet + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-08-22-google-meet-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/08-google-meet/minus-08-22-google-meet-google.lst) | [minus-08-google-meet-v4.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-08-google-meet-v4.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 08 google-meet | [08-google-meet.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/08-google-meet.lst) | [08-google-meet.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/08-google-meet.lst) | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -1951,6 +2050,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>09 tiktok + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-09-22-tiktok-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/09-tiktok/minus-09-22-tiktok-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 09 tiktok | [09-tiktok.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/09-tiktok.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2077,6 +2187,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>10 hdrezka + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-10-22-hdrezka-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/10-hdrezka/minus-10-22-hdrezka-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 10 hdrezka | [10-hdrezka.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/10-hdrezka.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2192,6 +2313,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>11 roblox + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-11-22-roblox-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/11-roblox/minus-11-22-roblox-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 11 roblox | [11-roblox.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/11-roblox.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2296,6 +2428,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>12 openai + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-12-22-openai-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/12-openai/minus-12-22-openai-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 12 openai | [12-openai.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/12-openai.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2389,6 +2532,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>13 claude + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-13-22-claude-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/13-claude/minus-13-22-claude-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 13 claude | [13-claude.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/13-claude.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2471,6 +2625,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>14 hodca + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-14-22-hodca-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/14-hodca/minus-14-22-hodca-google.lst) | [minus-14-hodca-v4.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-14-hodca-v4.lst) | [minus-14-hodca-v6.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-14-hodca-v6.lst) |
+| 14 hodca | [14-hodca.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/14-hodca.lst) | [14-hodca.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/14-hodca.lst) | [14-hodca.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/14-hodca.lst) |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2542,6 +2707,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>15 ru-ip-blocked + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-15-22-ru-ip-blocked-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/15-ru-ip-blocked/minus-15-22-ru-ip-blocked-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 15 ru-ip-blocked | [15-ru-ip-blocked.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/15-ru-ip-blocked.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2602,6 +2778,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>16 news + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-16-22-news-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/16-news/minus-16-22-news-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 16 news | [16-news.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/16-news.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2651,6 +2838,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>17 anime + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-17-22-anime-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/17-anime/minus-17-22-anime-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 17 anime | [17-anime.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/17-anime.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2689,6 +2887,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>18 adult + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-18-22-adult-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/18-adult/minus-18-22-adult-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 18 adult | [18-adult.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/18-adult.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2716,6 +2925,17 @@ This software is not intended to be used for bypassing access restrictions or vi
 
 </details>
 
+<details>
+<summary>19 blocked + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-19-22-blocked-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/19-blocked/minus-19-22-blocked-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 19 blocked | [19-blocked.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/19-blocked.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
 </details>
 
 <details>
@@ -2729,6 +2949,33 @@ This software is not intended to be used for bypassing access restrictions or vi
 | main | [minus-21-hosters-ip-blocked.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-21-hosters-ip-blocked.lst) | [minus-20-zscaler-v4.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-20-zscaler-v4.lst) | [minus-20-zscaler-v6.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-20-zscaler-v6.lst) |
 | 20 zscaler | — | [20-zscaler.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/20-zscaler.lst) | [20-zscaler.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/20-zscaler.lst) |
 | 21 hosters-ip-blocked | [21-hosters-ip-blocked.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/21-hosters-ip-blocked.lst) | — | — |
+
+</details>
+
+<details>
+<summary>20 zscaler + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-22-google.lst) | [minus-20-zscaler-v4.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-20-zscaler-v4.lst) | [minus-20-zscaler-v6.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus/minus-20-zscaler-v6.lst) |
+| 20 zscaler | — | [20-zscaler.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/20-zscaler.lst) | [20-zscaler.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/20-zscaler.lst) |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
+
+</details>
+
+</details>
+
+<details>
+<summary>21 hosters-ip-blocked</summary>
+
+<details>
+<summary>21 hosters-ip-blocked + 22 google</summary>
+
+| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |
+| --- | --- | --- | --- |
+| main | [minus-21-22-hosters-ip-blocked-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Minus2/21-hosters-ip-blocked/minus-21-22-hosters-ip-blocked-google.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv4/all.lst) | [all.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Subnets/IPv6/all.lst) |
+| 21 hosters-ip-blocked | [21-hosters-ip-blocked.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/21-hosters-ip-blocked.lst) | — | — |
+| 22 google | [22-google.lst](https://raw.githubusercontent.com/haritos90/allow-domains/main/Categories/22-google.lst) | — | — |
 
 </details>
 

@@ -13,6 +13,7 @@ DOMAIN-SUFFIX,9tv.co.il
 DOMAIN-SUFFIX,abook-club.ru
 DOMAIN-SUFFIX,academy.terrasoft.ua
 DOMAIN-SUFFIX,acclaimedvideogames.com
+DOMAIN-SUFFIX,accounts.google.com
 DOMAIN-SUFFIX,activatica.org
 DOMAIN-SUFFIX,adbappcontrol.com
 DOMAIN-SUFFIX,adguard-vpn.com
@@ -592,6 +593,7 @@ DOMAIN-SUFFIX,musical.ly
 DOMAIN-SUFFIX,musicbrainz.org
 DOMAIN-SUFFIX,musixmatch.com
 DOMAIN-SUFFIX,mw2.wiki
+DOMAIN-SUFFIX,myaccount.google.com
 DOMAIN-SUFFIX,myanimelist.net
 DOMAIN-SUFFIX,mydoramy.club
 DOMAIN-SUFFIX,navalny.com
@@ -628,6 +630,7 @@ DOMAIN-SUFFIX,nude-moon.org
 DOMAIN-SUFFIX,nuxt.com
 DOMAIN-SUFFIX,nvidia.com
 DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,oauth2.googleapis.com
 DOMAIN-SUFFIX,obozrevatel.com
 DOMAIN-SUFFIX,ocbase.com
 DOMAIN-SUFFIX,oculus.com
@@ -640,6 +643,7 @@ DOMAIN-SUFFIX,one.one.one.one
 DOMAIN-SUFFIX,onlinesim.io
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,opencode.ai
+DOMAIN-SUFFIX,openidconnect.googleapis.com
 DOMAIN-SUFFIX,openmedia.io
 DOMAIN-SUFFIX,openrailwaymap.org
 DOMAIN-SUFFIX,opensanctions.org
@@ -815,6 +819,7 @@ DOMAIN-SUFFIX,scryde8.net
 DOMAIN-SUFFIX,scryde9.net
 DOMAIN-SUFFIX,searchfloor.org
 DOMAIN-SUFFIX,seasonvar.ru
+DOMAIN-SUFFIX,securetoken.googleapis.com
 DOMAIN-SUFFIX,selezen.org
 DOMAIN-SUFFIX,semnasem.org
 DOMAIN-SUFFIX,seriesgraph.com
@@ -1051,6 +1056,7 @@ DOMAIN-SUFFIX,windows10spotlight.com
 DOMAIN-SUFFIX,windowsupdate.com
 DOMAIN-SUFFIX,wonderzine.com
 DOMAIN-SUFFIX,wwnd.space
+DOMAIN-SUFFIX,www.googleapis.com
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,x.com
 DOMAIN-SUFFIX,xda-developers.com

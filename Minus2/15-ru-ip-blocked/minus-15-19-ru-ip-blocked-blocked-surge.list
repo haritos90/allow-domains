@@ -3,6 +3,7 @@ DOMAIN-SUFFIX,3os.org
 DOMAIN-SUFFIX,7dniv.rv.ua
 DOMAIN-SUFFIX,9tv.co.il
 DOMAIN-SUFFIX,acclaimedvideogames.com
+DOMAIN-SUFFIX,accounts.google.com
 DOMAIN-SUFFIX,activatica.org
 DOMAIN-SUFFIX,adbappcontrol.com
 DOMAIN-SUFFIX,adobedtm.com
@@ -380,6 +381,7 @@ DOMAIN-SUFFIX,multporn.net
 DOMAIN-SUFFIX,muscdn.com
 DOMAIN-SUFFIX,music.apple.com
 DOMAIN-SUFFIX,musical.ly
+DOMAIN-SUFFIX,myaccount.google.com
 DOMAIN-SUFFIX,myanimelist.net
 DOMAIN-SUFFIX,mydoramy.club
 DOMAIN-SUFFIX,netbird.io
@@ -405,6 +407,7 @@ DOMAIN-SUFFIX,nude-moon.org
 DOMAIN-SUFFIX,nuxt.com
 DOMAIN-SUFFIX,nvidia.com
 DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,oauth2.googleapis.com
 DOMAIN-SUFFIX,obozrevatel.com
 DOMAIN-SUFFIX,ocbase.com
 DOMAIN-SUFFIX,oculus.com
@@ -412,6 +415,7 @@ DOMAIN-SUFFIX,oi.legal
 DOMAIN-SUFFIX,one.one.one.one
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,opencode.ai
+DOMAIN-SUFFIX,openidconnect.googleapis.com
 DOMAIN-SUFFIX,openmedia.io
 DOMAIN-SUFFIX,openrailwaymap.org
 DOMAIN-SUFFIX,opensubtitles.org
@@ -525,6 +529,7 @@ DOMAIN-SUFFIX,sb-cd.com
 DOMAIN-SUFFIX,sbox.game
 DOMAIN-SUFFIX,scira.ai
 DOMAIN-SUFFIX,scribd.com
+DOMAIN-SUFFIX,securetoken.googleapis.com
 DOMAIN-SUFFIX,semnasem.org
 DOMAIN-SUFFIX,seriesgraph.com
 DOMAIN-SUFFIX,severreal.org
@@ -688,6 +693,7 @@ DOMAIN-SUFFIX,wide-youtube.l.google.com
 DOMAIN-SUFFIX,windowsupdate.com
 DOMAIN-SUFFIX,wonderzine.com
 DOMAIN-SUFFIX,wwnd.space
+DOMAIN-SUFFIX,www.googleapis.com
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,x.com
 DOMAIN-SUFFIX,xda-developers.com
