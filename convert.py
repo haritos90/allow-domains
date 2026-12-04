@@ -11,10 +11,11 @@ IP-подсети: Subnets/IPv4/ и Subnets/IPv6/ (генерируются get-
   python convert.py minus    — пересоздать Minus/ файлы для сплит-тоннелей
   python convert.py subnets  — пересоздать Minus/ subnet-файлы (нужен Subnets/)
   python convert.py singbox  — пересоздать sing-box rule-set (.json + .srs рядом с .lst)
+  python convert.py readme   — пересоздать схемы Podkop в README.md
   python convert.py all      — выполнить все (рекомендуется)
 """
 
-import csv, ipaddress, os, sys, glob, json, shutil, subprocess
+import csv, ipaddress, itertools, os, sys, glob, json, shutil, subprocess
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DOMAINS_CSV = os.path.join(BASE_DIR, "domains.csv")
@@ -57,6 +58,13 @@ SUBNET_CATEGORIES = [
     ("hodca",       "14-hodca",       True),
     ("zscaler",     "20-zscaler",     True),
 ]
+
+# Без двух категорий: Minus2/<первая>/minus-NN-MM-*
+MINUS2_DIR = "Minus2"
+
+RAW_URL = "https://raw.githubusercontent.com/haritos90/allow-domains/main"
+README_BEGIN = "<!-- schemes:begin -->"
+README_END = "<!-- schemes:end -->"
 
 
 
@@ -154,6 +162,19 @@ def generate_minus():
         write_lst(path, remainder)
         print(f"[minus] Minus/minus-{num}-{slug}.lst: {len(remainder)}")
 
+    prefix = {slug: f"{i:02d}-{slug}" for i, (slug, _) in enumerate(CATEGORIES, 1)}
+    pairs = list(itertools.combinations([s for s, _ in CATEGORIES if s in by_cat], 2))
+    for a, b in pairs:
+        remainder = all_domains - by_cat[a] - by_cat[b]
+        write_lst(os.path.join(BASE_DIR, pair_name(prefix[a], prefix[b])), remainder)
+    print(f"[minus2] {MINUS2_DIR}/: {len(pairs)} доменных списков")
+
+
+def pair_name(a, b, suffix=""):
+    """01-youtube, 06-google-ai → Minus2/01-youtube/minus-01-06-youtube-google-ai"""
+    (na, sa), (nb, sb) = a.split("-", 1), b.split("-", 1)
+    return f"{MINUS2_DIR}/{a}/minus-{na}-{nb}-{sa}-{sb}{suffix}"
+
 
 def _read_subnet_lst(path):
     if not os.path.exists(path):
@@ -200,6 +221,19 @@ def generate_subnet_minus():
             out_path = os.path.join(minus_dir, f"minus-{prefix}-{v_suffix}")
             write_lst(out_path, remainder)
             print(f"[subnet-minus] Minus/minus-{prefix}-{v_suffix}.lst: {len(remainder)}")
+
+        cats = []
+        for _, prefix, has_v6 in SUBNET_CATEGORIES:
+            if version == "IPv6" and not has_v6:
+                continue
+            entries = _read_subnet_lst(os.path.join(ver_dir, f"{prefix}.lst"))
+            if entries:
+                cats.append((prefix, entries))
+        pairs = list(itertools.combinations(cats, 2))
+        for (a, ea), (b, eb) in pairs:
+            out_path = os.path.join(BASE_DIR, pair_name(a, b, f"-{v_suffix}"))
+            write_lst(out_path, all_entries - ea - eb)
+        print(f"[subnet-minus2] {MINUS2_DIR}/: {len(pairs)} списков {v_suffix}")
 
 
 def _singbox_rules(lst_file):
@@ -251,9 +285,97 @@ def generate_singbox():
     for lst in lst_files:
         if any(p in lst for p in skip) or "-surge" in lst:
             continue
-        to_singbox(lst, lst.replace(".lst", ".json"), sb)
+        # Minus2 без .srs: бинарники раздувают git
+        minus2 = os.path.relpath(lst, BASE_DIR).startswith(MINUS2_DIR + os.sep)
+        to_singbox(lst, lst.replace(".lst", ".json"), None if minus2 else sb)
         n += 1
     print(f"[singbox] Готово: {n} rule-set" + (" (.json + .srs)" if sb else " (.json)"))
+
+
+def minus_chunks():
+    """Категории для схем Podkop: что у каждой есть."""
+    subnets = {prefix: has_v6 for _, prefix, has_v6 in SUBNET_CATEGORIES}
+    domains = {f"{i:02d}-{slug}" for i, (slug, _) in enumerate(CATEGORIES, 1)
+               if slug not in RUSSIA_ALL_EXCLUDE}
+
+    def has(path):
+        return bool(_read_subnet_lst(os.path.join(BASE_DIR, path)))
+
+    return [{
+        "prefix": p,
+        "domains": p in domains,
+        "v4": p in subnets and has(f"Subnets/IPv4/{p}.lst"),
+        "v6": subnets.get(p, False) and has(f"Subnets/IPv6/{p}.lst"),
+    } for p in sorted(domains | set(subnets))]
+
+
+def _scheme_table(sel, missing):
+    """Секции Podkop: main + выбранные категории."""
+    def main_list(kind, suffix, fallback):
+        cs = [c["prefix"] for c in sel if c[kind]]
+        if not cs:
+            return fallback
+        if len(cs) == 1:
+            return f"Minus/minus-{cs[0]}{suffix}.lst"
+        return pair_name(*cs, suffix) + ".lst"
+
+    rows = [("main",
+             main_list("domains", "", "Russia/russia-all.lst"),
+             main_list("v4", "-v4", "Subnets/IPv4/all.lst"),
+             main_list("v6", "-v6", "Subnets/IPv6/all.lst"))]
+    for c in sel:
+        p = c["prefix"]
+        rows.append((p.replace("-", " ", 1),
+                     f"Categories/{p}.lst" if c["domains"] else None,
+                     f"Subnets/IPv4/{p}.lst" if c["v4"] else None,
+                     f"Subnets/IPv6/{p}.lst" if c["v6"] else None))
+
+    def link(path):
+        if not path:
+            return "—"
+        if not os.path.exists(os.path.join(BASE_DIR, path)):
+            missing.add(path)
+        return f"[{os.path.basename(path)}]({RAW_URL}/{path})"
+
+    lines = ["| Секция | Remote Domain Lists | Remote Subnet Lists (IPv4) | Remote Subnet Lists (IPv6) |",
+             "| --- | --- | --- | --- |"]
+    lines += [f"| {name} | " + " | ".join(link(x) for x in paths) + " |"
+              for name, *paths in rows]
+    return "\n".join(lines)
+
+
+def _details(summary, body):
+    return f"<details>\n<summary>{summary}</summary>\n\n{body}\n\n</details>"
+
+
+def generate_readme():
+    chunks = minus_chunks()
+    missing = set()
+    label = lambda c: c["prefix"].replace("-", " ", 1)
+
+    one = "\n\n".join(_details(label(c), _scheme_table([c], missing)) for c in chunks)
+    two = "\n\n".join(
+        _details(label(a), "\n\n".join(
+            _details(f"{label(a)} + {label(b)}", _scheme_table([a, b], missing))
+            for b in chunks[i + 1:]))
+        for i, a in enumerate(chunks[:-1]))
+    block = "\n\n".join([
+        _details("<b>Одна секция — всё сразу</b>", _scheme_table([], missing)),
+        _details("<b>Две секции — одна категория отдельно</b>", one),
+        _details("<b>Три секции — две категории отдельно</b> "
+                 "(первой выбрать категорию с меньшим номером)", two),
+    ])
+    if missing:
+        sys.exit("[readme] нет файлов: " + ", ".join(sorted(missing)))
+
+    path = os.path.join(BASE_DIR, "README.md")
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    head, rest = text.split(README_BEGIN, 1)
+    _, tail = rest.split(README_END, 1)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"{head}{README_BEGIN}\n\n{block}\n\n{README_END}{tail}")
+    print(f"[readme] README.md: схемы для {len(chunks)} категорий")
 
 
 if __name__ == "__main__":
@@ -268,11 +390,14 @@ if __name__ == "__main__":
         generate_subnet_minus()
     elif cmd == "singbox":
         generate_singbox()
+    elif cmd == "readme":
+        generate_readme()
     elif cmd == "all":
         build(); print()
         generate_minus(); print()
         generate_subnet_minus(); print()
         generate_surge(); print()
-        generate_singbox()
+        generate_singbox(); print()
+        generate_readme()
     else:
         print(__doc__)
