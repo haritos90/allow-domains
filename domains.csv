@@ -115,6 +115,8 @@ antigravity.google,google-ai
 antigravity.googleapis.com,google-ai
 bard.google.com,google-ai
 clients6.google.com,google-ai
+cloudcode-pa.googleapis.com,google-ai
+daily-cloudcode-pa.googleapis.com,google-ai
 deepmind.com,google-ai
 deepmind.google,google-ai
 firebaseinstallations.googleapis.com,google-ai
@@ -123,6 +125,7 @@ gemini.google,google-ai
 gemini.google.com,google-ai
 generativeai.google,google-ai
 generativelanguage.googleapis.com,google-ai
+jetski-webchannel.googleapis.com,google-ai
 jules.google,google-ai
 jules.google.com,google-ai
 labs.google,google-ai

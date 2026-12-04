@@ -8,6 +8,8 @@ antigravity.google
 antigravity.googleapis.com
 bard.google.com
 clients6.google.com
+cloudcode-pa.googleapis.com
+daily-cloudcode-pa.googleapis.com
 deepmind.com
 deepmind.google
 firebaseinstallations.googleapis.com
@@ -16,6 +18,7 @@ gemini.google
 gemini.google.com
 generativeai.google
 generativelanguage.googleapis.com
+jetski-webchannel.googleapis.com
 jules.google
 jules.google.com
 labs.google
